@@ -26,13 +26,14 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "proto": "protoc --plugin=./node_modules/.bin/protoc-gen-ts_proto --ts_proto_out=src/proto --ts_proto_opt=esModuleInterop=true --ts_proto_opt=snakeToCamel=keys --ts_proto_opt=stringEnums=false --ts_proto_opt=useNumericEnumForJson=true --proto_path=./proto ./proto/*.proto"
+    "proto": "protoc --plugin=./node_modules/.bin/protoc-gen-ts_proto --ts_proto_out=src/proto --ts_proto_opt=esModuleInterop=true --ts_proto_opt=snakeToCamel=keys --ts_proto_opt=stringEnums=false --ts_proto_opt=useNumericEnumForJson=true --proto_path=./src/proto ./src/proto/*.proto"
   },
   "devDependencies": {
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
   },
   "dependencies": {
+    "@bufbuild/protobuf": "^2.7.0",
     "ts-proto": "^2.7.7"
   }
 }

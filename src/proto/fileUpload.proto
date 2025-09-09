@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package fileUpload;
+
+// /api/file/upload
+message FileUploadRequest { }
+
+message FileUploadResponse {
+  string file_url = 1;
+}
+
+// api/file/video/upload
+message VideoFileUploadRequest { }
+
+message VideoFileUploadResponse {
+  string file_url = 1;
+  string thumbnail_image_url = 2;
+}

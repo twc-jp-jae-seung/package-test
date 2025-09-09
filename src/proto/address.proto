@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package address;
+
+message Address {
+  string address_state = 1;
+  string address_city = 2;
+  string address_town = 3;
+  string address_zipcode = 4;
+}
+
+// /api/address/get
+message GetAddressRequest {
+  string address_zipcode = 2;  
+}
+
+message GetAddressResponse {
+  optional Address address = 1;
+}

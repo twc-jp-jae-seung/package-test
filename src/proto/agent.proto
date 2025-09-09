@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package agent;
+
+enum AgentPlanType {
+  AGENT_PLAN_UNSPECIFIED = 0;
+  AGENT_PLAN_FREE = 1;
+  AGENT_PLAN_5000 = 2;
+  AGENT_PLAN_15000 = 3;
+  AGENT_PLAN_CUSTOM = 4;
+}
+
+message Agent {
+  // id
+  int32 id = 1;
+
+  // liff에서 주는 user_id
+  string liff_user_id = 2;   
+
+  // 라인 이름
+  string line_name = 3;
+
+  // 이름
+  string name = 4;
+
+  // 이름의 가타카나
+  string name_kana = 5;
+
+  // 썸네일 이미지 경로 
+  optional string thumbnail_image_path = 6;
+
+  // 관리자 여부
+  bool is_admin = 7;
+
+  // 마케팅 동의 여부
+  bool did_marketing_consent = 8;  
+
+  // 삭제 여부
+  bool is_deleted = 9;
+
+  // 플랜 타입
+  AgentPlanType plan_type = 10;
+
+  // 최대 AI 요청 개수
+  int32 max_ai_request_count = 11;
+
+  // 최대 라인 메시지 개수
+  int32 max_line_message_count = 12;
+
+  // 항목이 생성된 날짜 및 시간
+  google.protobuf.Timestamp create_date = 13;
+
+  // 마지막 수정된 날짜 및 시간
+  google.protobuf.Timestamp modify_date = 14;
+}
+
+message ExternalAgent {
+  int32 id = 1;
+  string line_name = 2;
+  string name = 3;
+  string name_kana = 4;
+  optional string thumbnail_image_path = 5;
+  bool is_admin = 6;
+  bool did_marketing_consent = 7;
+  bool is_deleted = 8;
+  AgentPlanType plan_type = 9;
+  int32 max_ai_request_count = 10;
+  int32 max_line_message_count = 11;
+}
+
+message CookieAgent {
+  int32 id = 1;
+  string line_name = 2;
+  string liff_user_id = 3;
+  bool is_admin = 4;
+}
+
+message LoginAgentRequest {
+  string liff_user_id = 1;
+  string line_name = 2;
+  optional string thumbnail_image_path = 3;
+}
+
+message LoginAgentResponse {
+  ExternalAgent agent = 1;
+}
+
+// /api/agent/logout
+message LogoutAgentRequest { }
+
+message LogoutAgentResponse { }
+
+// /api/agent/update
+message UpdateAgentRequest {
+  string nickname = 1;
+  string name = 2;
+  string name_kana = 3;
+  optional string thumbnail_image_path = 4;
+  bool did_marketing_consent = 5;
+}
+
+message UpdateAgentResponse {
+  ExternalAgent agent = 1;
+}

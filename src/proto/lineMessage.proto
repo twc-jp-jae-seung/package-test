@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package lineMessage;
+import "agent.proto";
+import "lineChannel.proto";
+
+import "google/protobuf/timestamp.proto";
+
+// 라인을 통해서 보낸 메세지 로그
+message LineMessage {
+  int32 id = 1;
+
+  // 받는 유저 ID
+  int32 to_agent_id = 2;
+
+  // 보내는 유저 ID
+  // 없으면 system이 자동으로 보낸 것
+  optional int32 from_agent_id = 3;
+
+  // 라인 채널 메세지 id
+  optional int32 line_channel_message_id = 4;
+
+  // 메세지 JSON
+  string message = 5;
+
+  // 생성 일시
+  google.protobuf.Timestamp create_date = 6;
+
+  // 에러 메세지
+  optional string error_message = 7;
+}
+
+message LineMessageComposite {
+  LineMessage line_message = 1;
+  agent.ExternalAgent to_agent = 2;
+  optional agent.ExternalAgent from_agent = 3;
+  optional lineChannel.LineChannelMessage line_channel_message = 4;
+}
+
+// /api/line-message/agent/composite/multi-get
+// 유저가 라인 채널에서 보낸 라인 메세지들을 조회한다.
+message MultiGetAgentLineMessageCompositeRequest {
+  optional int32 line_channel_message_id = 1;
+  int32 line_channel_id = 2;
+  int32 page_index = 3;
+  int32 page_size = 4;
+}
+
+message MultiGetAgentLineMessageCompositeResponse {
+  repeated LineMessageComposite line_message_composite_list = 1;
+  int32 num_total_count = 2;
+}

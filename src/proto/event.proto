@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package event;
+
+import "google/protobuf/timestamp.proto";
+
+message PageViewEvent {
+  int32 id = 1;
+  optional int32 agent_id = 2;
+  string page_url = 3;
+  google.protobuf.Timestamp session_start_time = 4;
+  google.protobuf.Timestamp created_time = 5;
+}
+
+// /api/event/page-view/create
+message CreatePageViewEventRequest {
+  string page_url = 1;
+  google.protobuf.Timestamp session_start_time = 2;
+}
+
+message CreatePageViewEventResponse { }

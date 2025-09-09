@@ -1,0 +1,256 @@
+syntax = "proto3";
+
+package lineChannel;
+
+import "agent.proto";
+import "google/protobuf/timestamp.proto";
+
+message LineChannelBannerImagePathList {
+  repeated string banner_image_path_list = 1;
+}
+
+// 라인 채널 정보
+message LineChannel {
+  int32 id = 1;
+  string name = 2;  
+  string logo_image_path = 3;
+  LineChannelBannerImagePathList banner_image_path_list = 4;
+  bool is_deleted = 5;
+  int32 num_agent = 6;
+  google.protobuf.Timestamp create_date = 7;
+  google.protobuf.Timestamp modify_date = 8;
+}
+
+// /api/line-channel/agent/multi-get
+// 로그인 되어있는 유저가 본인이 들어가있는 라인 채널을 조회한다.
+message MultiGetAgentLineChannelRequest {
+  optional int32 line_channel_id = 1;
+  repeated LineChannelAuthType line_channel_auth_type_list = 2;
+}
+
+message MultiGetAgentLineChannelResponse {
+  repeated LineChannel line_channel_list = 1;
+}
+
+// /api/line-channel/agent/create-or-update
+// 로그인 되어있는 유저가 라인 채널을 생성 또는 수정한다.
+// 수정하는 경우, 본인이 그 채널의 관리자 인지 확인한다.
+message CreateOrUpdateAgentLineChannelRequest {
+  optional int32 id = 1;
+  string name = 2;
+  string logo_image_path = 3;
+  LineChannelBannerImagePathList banner_image_path_list = 4;
+  bool is_deleted = 5;
+}
+
+message CreateOrUpdateAgentLineChannelResponse {
+  LineChannel line_channel = 1;
+}
+
+
+
+
+
+
+
+
+
+enum LineChannelPlanType {
+  LINE_CHANNEL_PLAN_TYPE_UNSPECIFIED = 0;
+  LINE_CHANNEL_PLAN_TYPE_20000 = 3;
+  LINE_CHANNEL_PLAN_TYPE_CUSTOM = 4;
+}
+
+message LineChannelPlan {
+  int32 line_channel_id = 1;
+  LineChannelPlanType plan_type = 2;
+  int32 monthly_line_message_count = 3;
+  int32 max_line_message_count = 4;
+  int32 monthly_ai_request_count = 5; 
+  int32 max_ai_request_count = 6;
+  google.protobuf.Timestamp create_date = 7;
+  google.protobuf.Timestamp modify_date = 8;
+}
+
+// /api/line-channel/plan/agent/get
+// 로그인 되어있는 라인 채널의 관리자 유저가 라인 채널의 플랜을 조회한다.
+message GetAgentLineChannelPlanRequest {
+  int32 line_channel_id = 1;
+}
+
+message GetAgentLineChannelPlanResponse {
+  LineChannelPlan line_channel_plan = 1;
+}
+
+
+
+
+
+
+
+
+
+
+// 라인 채널 참여 권한
+enum LineChannelAuthType {
+  LINE_CHANNEL_AUTH_TYPE_UNSPECIFIED = 0;
+
+  // 관리자
+  LINE_CHANNEL_AUTH_TYPE_ADMIN = 1;
+
+  // 일반 사용자
+  LINE_CHANNEL_AUTH_TYPE_AGENT = 2;
+}
+
+// 라인 채널 참여 권한 정보
+message LineChannelAgentJoin {
+  int32 line_channel_id = 1;
+  int32 agent_id = 2;
+  LineChannelAuthType auth_type = 3;
+  string create_by = 4;
+  google.protobuf.Timestamp create_date = 5;
+}
+
+message LineChannelAgentJoinComposite {
+  LineChannelAgentJoin line_channel_agent_join = 1;
+  LineChannel line_channel = 2;
+  agent.ExternalAgent external_agent = 3;
+}
+
+// 라인 채널 관리자 초대 정보
+message LineChannelAdminAgentInvite {
+  // uuidv4
+  string invite_code = 1;
+
+  int32 line_channel_id = 2;
+
+  // 이 코드를 생성한 유저의 agent_id
+  int32 creater_agent_id = 3;
+
+  // 초대 코드 생성 시간
+  // 하루 까지 유효하다.
+  google.protobuf.Timestamp create_date = 4;
+}
+
+// /api/line-channel/admin-agent-invite/agent/create
+// 라인 채널 관리자가 라인 채널에 관리자를 초대하는 링크를 생성한다.
+message CreateAgentLineChannelAdminAgentInviteRequest {
+  int32 line_channel_id = 1;
+}
+
+message CreateAgentLineChannelAdminAgentInviteResponse {
+  LineChannelAdminAgentInvite line_channel_admin_agent_invite = 1;
+}
+
+message LineChannelAdminAgentInviteComposite {
+  LineChannelAdminAgentInvite line_channel_admin_agent_invite = 1;
+  LineChannel line_channel = 2;
+  agent.ExternalAgent external_agent = 3;
+}
+
+// /api/line-channel/admin-agent-invite/agent/composite/multi-get
+// 라인채널 관리자가 라인 채널에 관리자를 초대하는 링크들을 받아온다.
+message MultiGetAgentLineChannelAdminAgentInviteCompositeRequest {
+  int32 line_channel_id = 1;
+}
+
+message MultiGetAgentLineChannelAdminAgentInviteCompositeResponse {
+  repeated LineChannelAdminAgentInviteComposite line_channel_admin_agent_invite_composite_list = 1;
+}
+
+// /api/line-channel/agent/composite/join
+// 로그인 되어있는 유저가 라인 채널에 참여한다.
+message JoinAgentLineChannelCompositeRequest {
+  int32 line_channel_id = 1;
+
+  // invite 코드가 있으면 관리자로서 초대된 정보이다.
+  optional string invite_code = 2;
+}
+
+message JoinAgentLineChannelCompositeResponse {
+  LineChannelAgentJoinComposite line_channel_agent_join_composite = 1;
+}
+
+// /api/line-channel/join/agent/composite/multi-get
+// 유저가 본인이 속해있는 라인 채널의 권한들을 조회한다.
+message MultiGetAgentLineChannelJoinCompositeRequest {
+  int32 line_channel_id = 1;
+}
+
+message MultiGetAgentLineChannelJoinCompositeResponse {
+  repeated LineChannelAgentJoinComposite line_channel_agent_join_composite_list = 1;
+}
+
+
+
+
+
+
+
+
+
+message BubbleMessage {
+  message BubbleMessageDetail {
+    int32 id = 1;
+    string image_path = 2;
+    string title = 3;
+    string description = 4;
+    optional string link_url = 5;
+  }
+  repeated BubbleMessageDetail bubble_message_detail_list = 1;
+}
+
+message LineChannelMessage {
+  int32 id = 1;
+  string title = 2; 
+  int32 line_channel_id = 3;
+  optional BubbleMessage bubble_message = 4;
+  bool is_deleted = 5;
+  google.protobuf.Timestamp create_date = 6;
+  google.protobuf.Timestamp modify_date = 7;
+}
+
+// /api/line-channel/message/agent/create-or-update
+// 라인 채널에 관리자로 가입되어 있는 유저가 라인 채널 메시지를 생성 또는 수정한다.
+message CreateOrUpdateAgentLineChannelMessageRequest {
+  optional int32 id = 1;
+  string title = 2;
+  int32 line_channel_id = 3;
+  optional BubbleMessage bubble_message = 4;
+  bool is_deleted = 5;  
+}
+
+message CreateOrUpdateAgentLineChannelMessageResponse {
+  LineChannelMessage line_channel_message = 1;
+}
+
+// /api/line-channel/message/agent/multi-get
+// 라인 채널에 관리자로 가입되어 있는 유저가 라인 채널에 생성되어 있는 라인 채널 메시지를 조회한다.
+message MultiGetAgentLineChannelMessageRequest {
+  int32 line_channel_id = 1;
+}
+
+message MultiGetAgentLineChannelMessageResponse {
+  repeated LineChannelMessage line_channel_message_list = 1;
+}
+
+// /api/line-channel/message/agent/send
+// 라인 채널에 관리자로 가입되어 있는 유저가 유저들에게 라인 채널 메시지를 전송한다.
+message SendAgentLineChannelMessageRequest {
+  int32 line_channel_message_id = 1;
+}
+
+message SendAgentLineChannelMessageResponse { 
+  // 메세지 갯수만큼 감소된 채널 플랜
+  LineChannelPlan line_channel_plan = 1;
+}
+
+// /api/line-channel/message/agent/bubble-message-detail/create-by-ai
+message CreateAgentBubbleMessageDetailByAiRequest {
+  string image_path = 1;
+  int32 line_channel_id = 2;
+}
+
+message CreateAgentBubbleMessageDetailByAiResponse {
+  BubbleMessage.BubbleMessageDetail bubble_message_detail = 1;
+}
