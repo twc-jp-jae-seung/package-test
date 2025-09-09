@@ -1,6 +1,6 @@
 {
   "name": "twc-math-utils",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A simple TypeScript package for testing npm publishing",
   "keywords": [
     "typescript",
