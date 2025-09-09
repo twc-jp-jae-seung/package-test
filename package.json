@@ -1,0 +1,38 @@
+{
+  "name": "twc-math-utils",
+  "version": "1.0.2",
+  "description": "A simple TypeScript package for testing npm publishing",
+  "keywords": [
+    "typescript",
+    "math",
+    "utility"
+  ],
+  "homepage": "https://github.com/twc-jp-jae-seung/package-test#readme",
+  "bugs": {
+    "url": "https://github.com/twc-jp-jae-seung/package-test/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/twc-jp-jae-seung/package-test.git"
+  },
+  "license": "ISC",
+  "author": "twc-jp-jae-seung",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "proto": "protoc --plugin=./node_modules/.bin/protoc-gen-ts_proto --ts_proto_out=src/proto --ts_proto_opt=esModuleInterop=true --ts_proto_opt=snakeToCamel=keys --ts_proto_opt=stringEnums=false --ts_proto_opt=useNumericEnumForJson=true --proto_path=./proto ./proto/*.proto"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "ts-proto": "^2.7.7"
+  }
+}
