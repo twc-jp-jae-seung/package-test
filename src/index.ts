@@ -19,9 +19,9 @@ export function divide(a: number, b: number) {
 }
 
 // Proto 타입들 - 실제로 export되는 타입들만 선택적으로 export
-export { 
-  Agent, 
-  ExternalAgent, 
+export {
+  Agent,
+  ExternalAgent,
   CookieAgent,
   LoginAgentRequest,
   LoginAgentResponse,
@@ -29,15 +29,15 @@ export {
   LogoutAgentResponse,
   UpdateAgentRequest,
   UpdateAgentResponse,
-  AgentPlanType
-} from "./proto/agent";
+  AgentPlanType,
+} from './proto/agent';
 
 export {
   LineMessage,
   LineMessageComposite,
   MultiGetAgentLineMessageCompositeRequest,
-  MultiGetAgentLineMessageCompositeResponse
-} from "./proto/lineMessage";
+  MultiGetAgentLineMessageCompositeResponse,
+} from './proto/lineMessage';
 
 export {
   LineChannel,
@@ -51,28 +51,26 @@ export {
   BubbleMessage,
   BubbleMessage_BubbleMessageDetail,
   LineChannelPlanType,
-  LineChannelAuthType
-} from "./proto/lineChannel";
+  LineChannelAuthType,
+} from './proto/lineChannel';
 
-export {
-  ErrorResponse
-} from "./proto/error";
+export { ErrorResponse } from './proto/error';
 
 export {
   PageViewEvent,
   CreatePageViewEventRequest,
-  CreatePageViewEventResponse
-} from "./proto/event";
+  CreatePageViewEventResponse,
+} from './proto/event';
 
 export {
   AgentAiChatLog,
   MultiGetAgentAiChatLogRequest,
-  MultiGetAgentAiChatLogResponse
-} from "./proto/ai";
+  MultiGetAgentAiChatLogResponse,
+} from './proto/ai';
 
 export {
   FileUploadRequest,
   FileUploadResponse,
   VideoFileUploadRequest,
-  VideoFileUploadResponse
-} from "./proto/fileUpload";
+  VideoFileUploadResponse,
+} from './proto/fileUpload';
